@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GramSeva — Rural Local Services Prototype</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <div class="brand-title">GramSeva</div>
+          <div class="brand-sub" id="brandSub">Rural Local Services Prototype</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="lang-btn" id="langToggle" type="button">हिंदी / EN</button>
+        <button class="ghost-btn hidden" id="logoutBtn" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" id="demoBanner">
+    Demo Prototype: Sample listings shown below for investor walkthrough. Register your own provider to test live updates!
+  </div>
+
+  <main class="container">
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="card login-card">
+      <h2 id="loginHeading">Welcome to GramSeva</h2>
+      <p id="loginDesc">Enter your mobile number and village to find or offer local services.</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginPhone" id="lblLoginPhone">Mobile Number (10 digits)</label>
+          <input id="loginPhone" type="tel" maxlength="10" placeholder="9876543210" required />
+        </div>
+        <div class="field">
+          <label for="loginVillage" id="lblLoginVillage">Your Village / Block / PIN</label>
+          <input id="loginVillage" type="text" placeholder="e.g. Rampur / 221001" required />
+        </div>
+        <div class="field">
+          <label for="loginRole" id="lblLoginRole">Continue As</label>
+          <select id="loginRole">
+            <option value="customer">Facility Seeker (Customer)</option>
+            <option value="provider">Facility Provider (Worker)</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Continue to App (Demo Login)</button>
+      </form>
+    </section>
+
+    <!-- MAIN APP VIEW -->
+    <section id="appView" class="hidden">
+      <div class="role-switcher" role="tablist" aria-label="Interface Mode">
+        <button class="role-btn active" id="tabCustomer" type="button">Find Service (Customer)</button>
+        <button class="role-btn" id="tabProvider" type="button">Offer Service (Provider)</button>
+      </div>
+
+      <!-- CUSTOMER INTERFACE -->
+      <div id="customerPane">
+        <div class="card search-panel">
+          <div class="search-grid">
+            <div class="field" style="margin-bottom:0">
+              <label for="locationInput" id="lblLocation">Village / Block / PIN Code</label>
+              <input id="locationInput" type="text" placeholder="Search Rampur, Sitapur, 221001..." />
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="keywordInput" id="lblKeyword">Search Name or Skill</label>
+              <input id="keywordInput" type="text" placeholder="e.g. pipe, puncture, inverter" />
+            </div>
+            <button class="btn btn-outline" id="resetFilterBtn" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="cat-grid" id="categoryGrid"></div>
+
+        <div class="results-header">
+          <h3 id="resultsCount">Nearby Providers</h3>
+          <label class="check-label">
+            <input type="checkbox" id="onlyAvailable" />
+            <span id="lblOnlyAvail">Show available only</span>
+          </label>
+        </div>
+
+        <div id="providerList" class="provider-grid"></div>
+      </div>
+
+      <!-- PROVIDER INTERFACE -->
+      <div id="providerPane" class="hidden">
+        <div class="provider-layout">
+          <div class="card">
+            <h3 style="margin-bottom:4px;color:var(--bg-dark)" id="regHeading">Register Your Service</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px" id="regDesc">
+              Add your trade so nearby villagers can call you directly with zero middlemen.
+            </p>
+            <form id="registerForm">
+              <div class="field">
+                <label for="pName" id="lblPName">Full Name / Shop Name</label>
+                <input id="pName" type="text" placeholder="e.g. Rajesh Kumar Plumbing" required />
+              </div>
+              <div class="field">
+                <label for="pCategory" id="lblPCat">Service Category</label>
+                <select id="pCategory" required></select>
+              </div>
+              <div class="field">
+                <label for="pVillage" id="lblPVillage">Base Village / Block / PIN</label>
+                <input id="pVillage" type="text" placeholder="e.g. Rampur, 221001" required />
+              </div>
+              <div class="field">
+                <label for="pPhone" id="lblPPhone">Contact Number</label>
+                <input id="pPhone" type="tel" maxlength="10" placeholder="9876543210" required />
+              </div>
+              <div class="field">
+                <label for="pSkill" id="lblPSkill">Work Details (short)</label>
+                <input id="pSkill" type="text" placeholder="e.g. Pipe fitting, motor & tank repair" required />
+              </div>
+              <button class="btn btn-teal btn-block" id="registerBtn" type="submit">Publish My Listing</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;color:var(--bg-dark)" id="dashHeading">Provider Dashboard</h3>
+            <div class="stat-row">
+              <div class="stat-box">
+                <div class="stat-val" id="statTotal">0</div>
+                <div class="stat-lbl" id="lblStatTotal">Total Listings</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="statAvail">0</div>
+                <div class="stat-lbl" id="lblStatAvail">Available Now</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="statCalls">0</div>
+                <div class="stat-lbl" id="lblStatCalls">Demo Calls</div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px" id="myListNote">
+              Toggle availability anytime. Changes update immediately in the Customer view.
+            </p>
+            <div class="my-list" id="manageList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RATING MODAL -->
+  <div class="modal-backdrop" id="ratingModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="color:var(--bg-dark);margin-bottom:4px" id="rateHeading">Rate Provider</h3>
+      <p style="font-size:13px;color:var(--muted)" id="rateTargetName"></p>
+      <div class="star-row" id="starRow">
+        <button type="button" class="star-btn" data-star="1">★</button>
+        <button type="button" class="star-btn" data-star="2">★</button>
+        <button type="button" class="star-btn" data-star="3">★</button>
+        <button type="button" class="star-btn" data-star="4">★</button>
+        <button type="button" class="star-btn" data-star="5">★</button>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline" style="flex:1" id="cancelRateBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" style="flex:1" id="saveRateBtn" type="button">Submit Rating</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
